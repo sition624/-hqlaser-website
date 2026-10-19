@@ -20,8 +20,11 @@ src/
 │   ├── globals.css             # Global styles, custom utilities, dark theme
 │   ├── products/
 │   │   ├── page.tsx            # Products overview
-│   │   ├── hq26a/page.tsx      # HQ26-A Welder detail
-│   │   └── hq1530/page.tsx     # HQ-1530 Cutter detail
+│   │   ├── hq26a/page.tsx      # HQ26-A air-cooled welder detail
+│   │   ├── hq26w/page.tsx      # HQ-26W water-cooled welder detail (1500-3000W, 16L chiller)
+│   │   ├── hq1530/page.tsx     # HQ-1530 cutter detail
+│   │   ├── pulse-cleaning/     # Pulsed laser cleaner detail
+│   │   └── nitrogen-generator/ # HQ-N PSA nitrogen generator detail
 │   ├── about/page.tsx          # About us
 │   └── contact/page.tsx        # Contact form
 ├── components/

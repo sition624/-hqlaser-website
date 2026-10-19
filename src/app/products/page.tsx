@@ -9,15 +9,24 @@ export const metadata: Metadata = {
 const coreProducts = [
   {
     number: '01',
-    name: 'Laser Welding',
-    subtitle: 'Handheld & Compact Laser Welding',
-    desc: 'Fast, clean and practical welding solutions for metal fabrication.',
+    name: 'Air-Cooled Laser Welder',
+    subtitle: 'HQ26-A · Handheld & Compact',
+    desc: 'Lightweight, plug-and-play handheld welding with built-in air cooling. Fast, clean welds for everyday metal fabrication.',
     image: '/images/products/hq26a-air-cooled-welder.png',
     href: '/products/hq26a',
     features: ['Air-Cooled Technology', '1000W - 2000W', 'Portable Design', 'No Chiller Required'],
   },
   {
     number: '02',
+    name: 'Water-Cooled Laser Welder',
+    subtitle: 'HQ-26W · 1500W - 3000W Heavy-Duty',
+    desc: 'Built-in 16L Hanli chiller for continuous duty, with up to 3000W power and double-side welding to 15mm.',
+    image: '/images/products/hq26w-water-cooled-welder.jpg',
+    href: '/products/hq26w',
+    features: ['16L Hanli Chiller', '1500W - 3000W', 'Up to 15mm Weld', 'Smooth, No Grinding'],
+  },
+  {
+    number: '03',
     name: 'Laser Marking',
     subtitle: 'Desktop & Fiber Laser Marking',
     desc: 'Compact marking solutions for precision identification, branding and traceability.',
@@ -26,13 +35,22 @@ const coreProducts = [
     features: ['Fiber / UV / CO2', 'High Precision', 'Compact Design', 'Easy Integration'],
   },
   {
-    number: '03',
+    number: '04',
     name: 'Laser Cleaning',
     subtitle: 'Compact Laser Cleaning',
     desc: 'Non-contact cleaning solutions for rust, paint, oil and surface preparation.',
     image: '/images/products/pulse-laser-cleaner.jpg',
     href: '/products/pulse-cleaning',
     features: ['Non-Contact', '100W - 500W', 'No Chemicals', 'Air-Cooled'],
+  },
+  {
+    number: '05',
+    name: 'Nitrogen Generator',
+    subtitle: 'HQ-N · Portable PSA Nitrogen System',
+    desc: 'Replace expensive argon with on-site 99.999% purity nitrogen. One unit feeds one or two handheld laser welders.',
+    image: '/images/products/hq-n2-nitrogen-generator.jpg',
+    href: '/products/nitrogen-generator',
+    features: ['99.999% Purity', 'Feeds 1-2 Welders', 'Plug & Play', 'Payback in 2-3 Months'],
   },
 ];
 

@@ -139,19 +139,28 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
                 num: '01',
-                name: 'Laser Welding',
-                subtitle: 'Handheld & Compact Laser Welding',
-                desc: 'Fast, clean and practical welding solutions for metal fabrication.',
+                name: 'Air-Cooled Laser Welder',
+                subtitle: 'HQ26-A · Handheld & Compact',
+                desc: 'Lightweight, plug-and-play handheld welding with no external chiller. Fast and clean for everyday metal fabrication.',
                 image: '/images/products/hq26a-air-cooled-welder.png',
                 href: '/products/hq26a',
                 accent: '#3B82F6',
               },
               {
                 num: '02',
+                name: 'Water-Cooled Laser Welder',
+                subtitle: 'HQ-26W · 1500W–3000W Heavy-Duty',
+                desc: 'Built-in 16L industrial chiller for continuous duty, up to 3000W and double-side welding to 15mm on thick plate.',
+                image: '/images/products/hq26w-water-cooled-welder.jpg',
+                href: '/products/hq26w',
+                accent: '#3B82F6',
+              },
+              {
+                num: '03',
                 name: 'Laser Marking',
                 subtitle: 'Desktop & Fiber Laser Marking',
                 desc: 'Compact marking solutions for precision identification, branding and traceability.',
@@ -160,7 +169,7 @@ export default function HomePage() {
                 accent: '#00D4FF',
               },
               {
-                num: '03',
+                num: '04',
                 name: 'Laser Cleaning',
                 subtitle: 'Compact Laser Cleaning',
                 desc: 'Non-contact cleaning solutions for rust, paint, oil and surface preparation.',
@@ -172,7 +181,7 @@ export default function HomePage() {
               <Link
                 key={product.name}
                 href={product.href}
-                className="card-hover group bg-[#162032] border border-[#1E3A5F] rounded-sm overflow-hidden"
+                className="card-hover group bg-[#162032] border border-[#1E3A5F] rounded-sm overflow-hidden flex flex-col"
               >
                 <div className="aspect-[4/3] bg-[#162032] relative overflow-hidden">
                   <img
@@ -184,19 +193,59 @@ export default function HomePage() {
                   <div className="absolute top-4 left-4 text-4xl font-bold text-[#3B82F6]/30">{product.num}</div>
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity" style={{ backgroundImage: `linear-gradient(to right, ${product.accent}, #00D4FF)` }} />
                 </div>
-                <div className="p-6">
+                <div className="p-6 flex flex-col flex-1">
                   <div className="text-xs text-[#3B82F6] font-semibold uppercase tracking-wider mb-2">{product.subtitle}</div>
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-lg font-bold text-white mb-2">
                     <span className="group-hover:text-[#3B82F6] transition-colors">{product.name}</span>
                   </h3>
-                  <p className="text-[#94A3B8] text-sm mb-4">{product.desc}</p>
+                  <p className="text-[#94A3B8] text-sm mb-4 flex-1">{product.desc}</p>
                   <span className="text-sm font-semibold flex items-center gap-2" style={{ color: product.accent }}>
-                    Explore {product.name} →
+                    Explore →
                   </span>
                 </div>
               </Link>
             ))}
           </div>
+
+          {/* Supporting equipment: Nitrogen Generator */}
+          <Link
+            href="/products/nitrogen-generator"
+            className="card-hover group mt-8 grid grid-cols-1 lg:grid-cols-2 bg-[#162032] border border-[#1E3A5F] rounded-sm overflow-hidden"
+          >
+            <div className="relative aspect-[4/3] lg:aspect-auto bg-[#162032] overflow-hidden">
+              <img
+                src="/images/products/hq-n2-nitrogen-generator.jpg"
+                alt="HQ-N Portable PSA Nitrogen Generator"
+                className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-300"
+              />
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00D4FF] to-[#3B82F6]" />
+            </div>
+            <div className="p-8 lg:p-12 flex flex-col justify-center">
+              <div className="text-xs text-[#00D4FF] font-semibold uppercase tracking-wider mb-3">Supporting Equipment · 05</div>
+              <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[#00D4FF] transition-colors">
+                Welding Nitrogen Generator
+              </h3>
+              <p className="text-[#CBD5E1] mb-6">
+                HQ-N portable PSA nitrogen system. Replace expensive argon with on-site 99.999% purity nitrogen —
+                one unit feeds one or two handheld laser welders, with full payback in 2–3 months.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                {[
+                  { k: '99.999%', v: 'N₂ Purity' },
+                  { k: '1–2', v: 'Welders Supported' },
+                  { k: '−80%', v: 'Shielding Gas Cost' },
+                ].map((s) => (
+                  <li key={s.v} className="border-l-2 border-[#00D4FF]/50 pl-3">
+                    <div className="text-xl font-bold text-white font-mono">{s.k}</div>
+                    <div className="text-xs text-[#94A3B8] uppercase tracking-wide mt-1">{s.v}</div>
+                  </li>
+                ))}
+              </ul>
+              <span className="text-sm font-semibold flex items-center gap-2 text-[#00D4FF]">
+                Explore Nitrogen Generator →
+              </span>
+            </div>
+          </Link>
         </div>
       </section>
 
