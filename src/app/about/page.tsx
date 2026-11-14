@@ -94,8 +94,10 @@ export default function AboutPage() {
             </div>
             <div className="bg-[#162032] border border-[#1E3A5F] rounded-sm overflow-hidden aspect-[4/3]">
               <img
-                src="/images/factory/building-exterior.png"
+                src="/images/factory/building-exterior.webp"
                 alt="HQ Laser Factory Building - Shandong Heqing"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -222,8 +224,10 @@ export default function AboutPage() {
               </div>
               <div className="p-6">
                 <img
-                  src="/images/factory/certifications.png"
+                  src="/images/factory/certifications.webp"
                   alt="Heqing Laser Certifications - CE, ISO 9001, TÜV Rheinland"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto"
                 />
               </div>

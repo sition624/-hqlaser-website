@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HeroLaserSpark from '@/components/HeroLaserSpark';
+import YouTubeFacade from '@/components/YouTubeFacade';
 
 export const metadata: Metadata = {
   title: 'HQ Laser - Design-Driven Laser Equipment Brand',
@@ -146,7 +147,7 @@ export default function HomePage() {
                 name: 'Air-Cooled Laser Welder',
                 subtitle: 'HQ26-A · Handheld & Compact',
                 desc: 'Lightweight, plug-and-play handheld welding with no external chiller. Fast and clean for everyday metal fabrication.',
-                image: '/images/products/hq26a-air-cooled-welder.png',
+                image: '/images/products/hq26a-air-cooled-welder.webp',
                 href: '/products/hq26a',
                 accent: '#3B82F6',
               },
@@ -187,6 +188,8 @@ export default function HomePage() {
                   <img
                     src={product.image}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#162032] via-transparent to-transparent" />
@@ -216,6 +219,8 @@ export default function HomePage() {
               <img
                 src="/images/products/hq-n2-nitrogen-generator.jpg"
                 alt="HQ-N Portable PSA Nitrogen Generator"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#00D4FF] to-[#3B82F6]" />
@@ -443,13 +448,7 @@ export default function HomePage() {
             ].map((test) => (
               <div key={test.title} className="bg-[#162032] border border-[#1E3A5F] rounded-sm overflow-hidden card-hover">
                 <div className="aspect-video">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${test.videoId}`}
-                    title={test.title}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
+                  <YouTubeFacade videoId={test.videoId} title={test.title} />
                 </div>
                 <div className="p-6">
                   <h3 className="text-lg font-bold text-white mb-4">{test.title}</h3>

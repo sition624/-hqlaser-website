@@ -12,7 +12,7 @@ const coreProducts = [
     name: 'Air-Cooled Laser Welder',
     subtitle: 'HQ26-A · Handheld & Compact',
     desc: 'Lightweight, plug-and-play handheld welding with built-in air cooling. Fast, clean welds for everyday metal fabrication.',
-    image: '/images/products/hq26a-air-cooled-welder.png',
+    image: '/images/products/hq26a-air-cooled-welder.webp',
     href: '/products/hq26a',
     features: ['Air-Cooled Technology', '1000W - 2000W', 'Portable Design', 'No Chiller Required'],
   },

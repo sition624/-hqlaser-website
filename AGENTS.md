@@ -29,6 +29,8 @@ src/
 │   └── contact/page.tsx        # Contact form
 ├── components/
 │   ├── Navbar.tsx              # Fixed nav with dropdown, mobile menu
+│   ├── WhatsAppFloat.tsx       # Global WhatsApp floating contact button (server component)
+│   ├── YouTubeFacade.tsx       # YouTube facade: thumbnail + click-to-load iframe (client)
 │   ├── Footer.tsx              # Site footer
 │   └── ui/                     # shadcn/ui components
 └── lib/utils.ts                # cn() utility

@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import OrganizationSchema from '@/components/OrganizationSchema';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 
 const siteUrl = process.env.COZE_PROJECT_DOMAIN_DEFAULT || 'https://www.heqingcnc.com';
 
@@ -97,6 +98,7 @@ export default function RootLayout({
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );
