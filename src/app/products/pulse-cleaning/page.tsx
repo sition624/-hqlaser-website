@@ -68,10 +68,10 @@ const features = [
 ];
 
 const applications = [
+  { name: 'Precision Mold Cleaning', desc: 'Our signature application. Clean injection molds and die-cast molds with sub-millimeter precision — removes release agents, carbon deposits and oxide without touching the polished cavity surface. No micro-scratches, no surface profile change, zero re-polishing.', featured: true },
   { name: 'Rust Removal', desc: 'Remove rust from steel structures, pipes, and metal surfaces efficiently.' },
   { name: 'Paint Stripping', desc: 'Strip old paint layers from automotive, aerospace, and industrial parts.' },
   { name: 'Weld Pre-Treatment', desc: 'Clean oxide layers and contaminants before welding for better weld quality.' },
-  { name: 'Mold Cleaning', desc: 'Clean injection molds and die-cast molds without damaging precision surfaces.' },
   { name: 'Heritage Restoration', desc: 'Gentle cleaning of historical artifacts, sculptures, and architectural elements.' },
   { name: 'Electronic Components', desc: 'Precision cleaning of PCB boards, connectors, and electronic assemblies.' },
 ];
@@ -208,11 +208,18 @@ export default function PulseCleaningPage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {applications.map((app, i) => (
-              <div key={i} className="card-hover p-6 bg-[#162032] border border-[#1E3A5F] rounded">
+              <div key={i} className={`card-hover p-6 border rounded ${app.featured ? 'bg-[#0A2463]/30 border-[#3B82F6]/50 glow-blue' : 'bg-[#162032] border-[#1E3A5F]'}`}>
                 <div className="w-10 h-10 bg-[#0A2463]/50 rounded flex items-center justify-center text-[#00D4FF] mb-4">
                   <CheckCircle className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2">{app.name}</h3>
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {app.name}
+                  {app.featured && (
+                    <span className="ml-2 align-middle text-[10px] font-semibold uppercase tracking-wider text-[#00D4FF] border border-[#00D4FF]/40 rounded px-1.5 py-0.5">
+                      Signature
+                    </span>
+                  )}
+                </h3>
                 <p className="text-sm text-[#94A3B8] leading-relaxed">{app.desc}</p>
               </div>
             ))}

@@ -56,6 +56,10 @@ const specs = [
 
 const highlights = [
   {
+    title: 'Dissimilar Metal Welding Specialist',
+    desc: 'Stainless to carbon steel, aluminum to steel, copper to steel — weld unlike material pairs in a single pass. Laser pulse control minimizes brittle intermetallic layers for strong, porosity-free joints, a capability arc welding struggles to deliver.',
+  },
+  {
     title: 'Built-in 16L Hanli Chiller',
     desc: 'Industrial-grade water cooling integrated into the machine delivers stable beam quality and continuous-duty welding without temperature drift.',
   },

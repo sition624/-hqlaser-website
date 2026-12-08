@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight, ShieldCheck, Layers, GitMerge } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Products | HQ Laser - Focused Laser Solutions',
-  description: 'HQ Laser core laser solutions: handheld welding, desktop marking, and compact cleaning. Focused products, practical engineering.',
+  description: 'HQ Laser core laser solutions: handheld welding, compact cleaning, and desktop marking. Precision mold cleaning, thin-sheet welding and dissimilar metal joining — focused products, practical engineering.',
 };
 
 const coreProducts = [
@@ -54,12 +55,53 @@ const coreProducts = [
   },
 ];
 
+const signatureCapabilities = [
+  {
+    number: '01',
+    icon: ShieldCheck,
+    tag: 'PRECISION CLEANING',
+    title: 'Precision Mold Cleaning',
+    highlight: 'No Surface Damage',
+    desc: 'Pulsed laser energy strips rust, paint, oil and release agents from precision molds without touching the substrate. No chemicals, no abrasives — optics-grade surfaces stay intact.',
+    points: ['<1mm cleaning precision', 'No substrate damage', '9 cleaning modes'],
+    href: '/products/pulse-cleaning',
+    accent: '#00D4FF',
+    stat: { value: '<1mm', label: 'Cleaning Precision' },
+  },
+  {
+    number: '02',
+    icon: Layers,
+    tag: 'PRECISION WELDING',
+    title: 'Thin-Sheet Precision Welding',
+    highlight: 'No Burn-Through',
+    desc: 'Handheld laser welding from 0.5mm sheet metal with stable, low-distortion seams. Precise heat control keeps thin stainless and aluminum flat, clean and warp-free.',
+    points: ['0.5mm min. sheet', 'Low heat input', 'No grinding finish'],
+    href: '/products/hq26a',
+    accent: '#3B82F6',
+    stat: { value: '0.5mm', label: 'Thin-Sheet Capable' },
+  },
+  {
+    number: '03',
+    icon: GitMerge,
+    tag: 'MATERIAL JOINING',
+    title: 'Dissimilar Metal Welding',
+    highlight: 'One-Pass Joining',
+    desc: 'Weld different metals in a single pass — steel to stainless, aluminum to steel, copper to steel. Laser heat control reduces brittle intermetallic layers for solid, repeatable joints.',
+    points: ['Steel ⇄ stainless', 'Aluminum ⇄ steel', 'Copper ⇄ steel'],
+    href: '/products/hq26w',
+    accent: '#3B82F6',
+    stat: { value: 'Single', label: 'Pass Joining' },
+  },
+];
+
 const applications = [
+  { name: 'Precision Mold Cleaning', desc: 'Injection & die-cast molds cleaned without damaging ground surfaces.' },
+  { name: 'Thin-Sheet Welding', desc: '0.5mm+ stainless, aluminum and galvanized sheet — clean, flat welds.' },
+  { name: 'Dissimilar Metal Joining', desc: 'Steel-to-stainless, aluminum-to-steel and other material pairs in one pass.' },
   { name: 'Metal Fabrication', desc: 'Stainless steel, carbon steel, aluminum and more.' },
   { name: 'Sheet Metal', desc: 'Cabinets, enclosures, panels and components.' },
   { name: 'Hardware', desc: 'Metal parts, tools and hardware products.' },
   { name: 'Automotive Parts', desc: 'Welding, marking and surface preparation.' },
-  { name: 'Electronics', desc: 'Precision marking and identification.' },
   { name: 'General Manufacturing', desc: 'Flexible solutions for different production environments.' },
 ];
 
@@ -72,13 +114,68 @@ export default function ProductsPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
-              Our Core <span className="gradient-text">Laser Solutions</span>
+              Laser Solutions for <span className="gradient-text">Demanding Applications</span>
             </h1>
             <p className="text-lg text-[#CBD5E1] leading-relaxed">
-              Focused products. Practical engineering. Built around specific applications.
-              We concentrate on handheld welders, compact cleaners, and desktop markers —
-              products where design and user experience matter most.
+              Precision mold cleaning without surface damage. Thin-sheet welding without burn-through.
+              Dissimilar metal joining in one pass. We concentrate on handheld welders, compact cleaners,
+              and desktop markers — products where design and user experience matter most.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Signature Capabilities */}
+      <section className="py-24 bg-[#0F1B2D] border-y border-[#1E3A5F]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="text-xs text-[#00D4FF] font-semibold uppercase tracking-widest mb-4">Signature Capabilities</div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Three Applications. <span className="gradient-text">Real Results.</span>
+            </h2>
+            <p className="text-[#94A3B8] text-lg max-w-2xl mx-auto">
+              Applications where laser precision matters most — and where our machines deliver measurable advantages over conventional methods.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {signatureCapabilities.map((cap) => (
+              <div key={cap.number} className="card-hover group relative bg-[#162032] border border-[#1E3A5F] rounded-sm p-8 flex flex-col overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1" style={{ background: `linear-gradient(to right, ${cap.accent}, #00D4FF)` }} />
+                <div className="text-6xl font-black text-[#3B82F6]/10 absolute top-6 right-6">{cap.number}</div>
+                <div className="w-12 h-12 mb-6 bg-[#1A2740] border border-[#3B82F6]/20 rounded-sm flex items-center justify-center">
+                  <cap.icon className="w-6 h-6" style={{ color: cap.accent }} />
+                </div>
+                <div className="text-xs text-[#00D4FF] font-semibold uppercase tracking-wider mb-2">{cap.tag}</div>
+                <h3 className="text-xl font-bold text-white mb-1">{cap.title}</h3>
+                <p className="text-[#3B82F6] font-semibold mb-4">{cap.highlight}</p>
+                <p className="text-[#94A3B8] text-sm leading-relaxed mb-6 flex-1">{cap.desc}</p>
+
+                <div className="border-t border-[#1E3A5F] pt-6 mb-6">
+                  <div className="flex items-baseline gap-3 mb-4">
+                    <span className="text-2xl font-black text-white font-mono" style={{ color: cap.accent }}>{cap.stat.value}</span>
+                    <span className="text-xs text-[#94A3B8] uppercase tracking-wide">{cap.stat.label}</span>
+                  </div>
+                  <ul className="space-y-2">
+                    {cap.points.map((p) => (
+                      <li key={p} className="flex items-center gap-2 text-[#CBD5E1] text-sm">
+                        <div className="w-1.5 h-1.5 rounded-full" style={{ background: cap.accent }} />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={cap.href}
+                  className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3"
+                  style={{ color: cap.accent }}
+                >
+                  Explore Solution
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>

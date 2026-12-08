@@ -140,6 +140,46 @@ export default function HomePage() {
             </p>
           </div>
 
+          {/* Signature applications strip */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
+            {[
+              {
+                icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+                title: 'Precision Mold Cleaning',
+                sub: 'No surface damage',
+                href: '/products/pulse-cleaning',
+              },
+              {
+                icon: 'M4 6h16M4 12h16M4 18h16',
+                title: 'Thin-Sheet Welding',
+                sub: '0.5mm, no burn-through',
+                href: '/products/hq26a',
+              },
+              {
+                icon: 'M12 2v20M2 12h20',
+                title: 'Dissimilar Metal Welding',
+                sub: 'One-pass material joining',
+                href: '/products/hq26w',
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="card-hover group flex items-center gap-4 bg-[#0F1B2D] border border-[#1E3A5F] rounded-sm px-6 py-5"
+              >
+                <div className="w-11 h-11 shrink-0 bg-[#1A2740] border border-[#3B82F6]/20 rounded-sm flex items-center justify-center">
+                  <svg className="w-5 h-5 text-[#00D4FF] group-hover:text-[#3B82F6] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={item.icon} />
+                  </svg>
+                </div>
+                <div>
+                  <div className="font-bold text-white group-hover:text-[#3B82F6] transition-colors text-sm leading-snug">{item.title}</div>
+                  <div className="text-xs text-[#94A3B8] mt-0.5">{item.sub}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {

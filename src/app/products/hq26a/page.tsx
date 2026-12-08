@@ -142,6 +142,8 @@ export default function HQ26APage() {
             <div className="space-y-6">
               <h3 className="text-xl font-bold text-white mb-6">Key Highlights</h3>
               {[
+                { title: 'Thin-Sheet Specialist: From 0.5mm', desc: 'Precise, low-heat-input welding on thin stainless, aluminum and galvanized sheet. No burn-through, no warping, no discoloration — clean seams that need no grinding.', highlight: true },
+                { title: 'Dissimilar Metal Joining', desc: 'Weld steel to stainless, aluminum to steel and other material pairs in a single pass. Laser heat control reduces brittle intermetallic layers for strong, repeatable joints.', highlight: false },
                 { title: 'Raycus Fiber Laser Source', desc: 'Trusted Chinese laser brand. 100,000+ hours diode lifespan, 30%+ electro-optical efficiency. High beam quality for stable, consistent welding.' },
                 { title: 'Air-Cooled for Reliability', desc: 'No external chiller needed. Built-in air cooling system. IP65 protection rating. Operates in -10~40°C environments.' },
                 { title: 'Precise Welds. Clean Finish.', desc: 'Minimal heat affected zone, no discoloration, smooth and clean weld seam. 3-5x faster than TIG welding.' },
@@ -149,7 +151,7 @@ export default function HQ26APage() {
                 { title: 'Intelligent Monitoring System', desc: 'Real-time temperature monitoring, fault alarm with error codes, safety interlock, and welding parameter data recording.' },
                 { title: 'Portable & Lightweight', desc: 'Compact design with caster wheels and carry handles. One person can move it. Setup in 5 minutes.' },
               ].map((item) => (
-                <div key={item.title} className="flex gap-4 bg-[#162032] border border-[#1E3A5F] rounded-sm p-5">
+                <div key={item.title} className={`flex gap-4 border rounded-sm p-5 ${item.highlight ? 'bg-[#0A2463]/40 border-[#3B82F6]/40 glow-blue' : 'bg-[#162032] border-[#1E3A5F]'}`}>
                   <div className="w-10 h-10 bg-[#1A2740] border border-[#3B82F6]/20 rounded-sm flex items-center justify-center shrink-0">
                     <svg className="w-5 h-5 text-[#3B82F6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" /></svg>
                   </div>
