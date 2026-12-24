@@ -1,10 +1,147 @@
+# Heqing Laser — Clash / Mihomo 订阅（Cloudflare Tunnel 多入口）
+# 节点：VLESS + WS + TLS，统一走 Cloudflare 边缘 → Tunnel → VPS 出口 198.44.9.252
+# 导入后在「代理」页选「自动选择」即可；也可手动选单条线路
+
 mixed-port: 7890
 allow-lan: false
 mode: rule
-log-level: info
+log-level: warning
+ipv6: false
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
 
 proxies:
-  - name: HQ-CF-HK-03
+  # —— 实测最快（同事网络可用）——
+  - name: HQ-CF-01-162.159.135.42
+    type: vless
+    server: 162.159.135.42
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-02-104.16.1.1
+    type: vless
+    server: 104.16.1.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-03-104.17.0.1
+    type: vless
+    server: 104.17.0.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-04-104.18.0.1
+    type: vless
+    server: 104.18.0.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-05-104.19.0.1
+    type: vless
+    server: 104.19.0.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-06-162.159.192.1
+    type: vless
+    server: 162.159.192.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-07-188.114.96.1
+    type: vless
+    server: 188.114.96.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-08-172.66.0.1
+    type: vless
+    server: 172.66.0.1
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-09-104.21.85.66
     type: vless
     server: 104.21.85.66
     port: 443
@@ -19,7 +156,22 @@ proxies:
       headers:
         Host: v.heqingcnc.com
 
-  - name: HQ-CF-Domain
+  - name: HQ-CF-10-104.25.242.4
+    type: vless
+    server: 104.25.242.4
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-11-Domain
     type: vless
     server: v.heqingcnc.com
     port: 443
@@ -38,14 +190,76 @@ proxy-groups:
   - name: PROXY
     type: select
     proxies:
-      - HQ-CF-HK-03
-      - HQ-CF-Domain
+      - 自动选择
+      - 故障转移
+      - 手动选择
+      - DIRECT
+
+  # 自动测速，挑最快可用的一条
+  - name: 自动选择
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 80
+    lazy: true
+    proxies:
+      - HQ-CF-01-162.159.135.42
+      - HQ-CF-02-104.16.1.1
+      - HQ-CF-03-104.17.0.1
+      - HQ-CF-04-104.18.0.1
+      - HQ-CF-05-104.19.0.1
+      - HQ-CF-06-162.159.192.1
+      - HQ-CF-07-188.114.96.1
+      - HQ-CF-08-172.66.0.1
+      - HQ-CF-09-104.21.85.66
+      - HQ-CF-10-104.25.242.4
+      - HQ-CF-11-Domain
+
+  # 按顺序取第一条能用的，断了自动切下一条
+  - name: 故障转移
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    lazy: true
+    proxies:
+      - HQ-CF-01-162.159.135.42
+      - HQ-CF-11-Domain
+      - HQ-CF-02-104.16.1.1
+      - HQ-CF-03-104.17.0.1
+      - HQ-CF-06-162.159.192.1
+      - HQ-CF-04-104.18.0.1
+      - HQ-CF-05-104.19.0.1
+      - HQ-CF-07-188.114.96.1
+      - HQ-CF-08-172.66.0.1
+      - HQ-CF-09-104.21.85.66
+      - HQ-CF-10-104.25.242.4
+
+  # 手动指定
+  - name: 手动选择
+    type: select
+    proxies:
+      - HQ-CF-01-162.159.135.42
+      - HQ-CF-02-104.16.1.1
+      - HQ-CF-03-104.17.0.1
+      - HQ-CF-04-104.18.0.1
+      - HQ-CF-05-104.19.0.1
+      - HQ-CF-06-162.159.192.1
+      - HQ-CF-07-188.114.96.1
+      - HQ-CF-08-172.66.0.1
+      - HQ-CF-09-104.21.85.66
+      - HQ-CF-10-104.25.242.4
+      - HQ-CF-11-Domain
       - DIRECT
 
 rules:
+  - DOMAIN-SUFFIX,local,DIRECT
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,198.18.0.0/16,DIRECT,no-resolve
+  # 节点不支持 UDP，屏蔽 QUIC 防止卡顿
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   - MATCH,PROXY
