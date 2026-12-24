@@ -186,6 +186,52 @@ proxies:
       headers:
         Host: v.heqingcnc.com
 
+  # —— 备用端口（443 被 QoS 时改走这些）——
+  - name: HQ-CF-12-2053
+    type: vless
+    server: 162.159.135.42
+    port: 2053
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-13-8443
+    type: vless
+    server: 162.159.135.42
+    port: 8443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-14-2083
+    type: vless
+    server: 104.16.1.1
+    port: 2083
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
 proxy-groups:
   - name: PROXY
     type: select
@@ -214,6 +260,9 @@ proxy-groups:
       - HQ-CF-09-104.21.85.66
       - HQ-CF-10-104.25.242.4
       - HQ-CF-11-Domain
+      - HQ-CF-12-2053
+      - HQ-CF-13-8443
+      - HQ-CF-14-2083
 
   # 按顺序取第一条能用的，断了自动切下一条
   - name: 故障转移
@@ -233,6 +282,9 @@ proxy-groups:
       - HQ-CF-08-172.66.0.1
       - HQ-CF-09-104.21.85.66
       - HQ-CF-10-104.25.242.4
+      - HQ-CF-12-2053
+      - HQ-CF-13-8443
+      - HQ-CF-14-2083
 
   # 手动指定
   - name: 手动选择
@@ -249,6 +301,9 @@ proxy-groups:
       - HQ-CF-09-104.21.85.66
       - HQ-CF-10-104.25.242.4
       - HQ-CF-11-Domain
+      - HQ-CF-12-2053
+      - HQ-CF-13-8443
+      - HQ-CF-14-2083
       - DIRECT
 
 rules:
