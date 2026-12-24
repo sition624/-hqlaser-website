@@ -1,0 +1,51 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: HQ-CF-HK-03
+    type: vless
+    server: 104.21.85.66
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+  - name: HQ-CF-Domain
+    type: vless
+    server: v.heqingcnc.com
+    port: 443
+    uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
+    network: ws
+    tls: true
+    udp: false
+    servername: v.heqingcnc.com
+    client-fingerprint: chrome
+    ws-opts:
+      path: /hqws
+      headers:
+        Host: v.heqingcnc.com
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - HQ-CF-HK-03
+      - HQ-CF-Domain
+      - DIRECT
+
+rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - MATCH,PROXY
