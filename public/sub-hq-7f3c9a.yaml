@@ -50,7 +50,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -65,7 +65,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -80,7 +80,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -95,7 +95,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -110,7 +110,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -125,7 +125,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -140,7 +140,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -155,7 +155,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -170,7 +170,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -185,7 +185,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -200,7 +200,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -216,7 +216,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -231,7 +231,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
@@ -246,7 +246,7 @@ proxies:
     uuid: e04df068-3c4b-43f7-bbb1-c437f1212b66
     network: ws
     tls: true
-    udp: false
+    udp: true
     servername: v.heqingcnc.com
     client-fingerprint: chrome
     ws-opts:
