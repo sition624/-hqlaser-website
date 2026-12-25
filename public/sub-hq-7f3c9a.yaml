@@ -1,23 +1,45 @@
-# Heqing Laser — Clash / Mihomo 订阅（Cloudflare Tunnel 多入口）
+# Heqing Laser — Clash / Mihomo 订阅 v3（Cloudflare Tunnel 多入口）
 # 节点：VLESS + WS + TLS，统一走 Cloudflare 边缘 → Tunnel → VPS 出口 198.44.9.252
-# 导入后在「代理」页选「自动选择」即可；也可手动选单条线路
+# 规则：局域网直连 → 国内域名直连 → 屏蔽 QUIC → 其余走代理
+# 用法：导入后在「代理」页选「自动选择」
 
 mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: warning
 ipv6: false
+unified-delay: true
+tcp-concurrent: true
 
 dns:
   enable: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "+.lan"
+    - "+.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "time.*.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - https://dns.alidns.com/dns-query
     - https://doh.pub/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "+.cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
+    "+.taobao.com,+.tmall.com,+.alipay.com,+.alibaba.com,+.alicdn.com,+.aliyun.com,+.qq.com,+.weixin.com,+.tencent.com,+.baidu.com,+.bdstatic.com,+.bilibili.com,+.hdslb.com,+.jd.com,+.360buyimg.com,+.meituan.com,+.pinduoduo.com,+.163.com,+.weibo.com,+.sina.com.cn,+.zhihu.com,+.douyin.com,+.bytedance.com,+.kuaishou.com,+.xiaohongshu.com,+.ctrip.com,+.amap.com,+.12306.cn,+.icbc.com.cn,+.ccb.com,+.abchina.com,+.boc.cn,+.cmbchina.com,+.mi.com,+.xiaomi.com,+.huawei.com,+.wps.cn": [https://dns.alidns.com/dns-query, https://doh.pub/dns-query]
   fallback:
     - https://1.1.1.1/dns-query
     - https://dns.google/dns-query
+  fallback-filter:
+    geoip: false
+    ipcidr:
+      - 240.0.0.0/4
 
 proxies:
   # —— 实测最快（同事网络可用）——
@@ -245,8 +267,8 @@ proxy-groups:
   - name: 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 80
+    interval: 180
+    tolerance: 50
     lazy: true
     proxies:
       - HQ-CF-01-162.159.135.42
@@ -268,7 +290,7 @@ proxy-groups:
   - name: 故障转移
     type: fallback
     url: http://www.gstatic.com/generate_204
-    interval: 300
+    interval: 180
     lazy: true
     proxies:
       - HQ-CF-01-162.159.135.42
@@ -307,6 +329,7 @@ proxy-groups:
       - DIRECT
 
 rules:
+  # 1) 局域网 / 本机直连
   - DOMAIN-SUFFIX,local,DIRECT
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
@@ -315,6 +338,84 @@ rules:
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR,198.18.0.0/16,DIRECT,no-resolve
-  # 节点不支持 UDP，屏蔽 QUIC 防止卡顿
+
+  # 2) 国内域名直连（不走代理，避免境外 IP 被风控/变慢）
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,tmall.com,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,alibaba.com,DIRECT
+  - DOMAIN-SUFFIX,alicdn.com,DIRECT
+  - DOMAIN-SUFFIX,aliyun.com,DIRECT
+  - DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+  - DOMAIN-SUFFIX,1688.com,DIRECT
+  - DOMAIN-SUFFIX,dingtalk.com,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,tencent.com,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,qcloud.com,DIRECT
+  - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,bdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,bdimg.com,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,hdslb.com,DIRECT
+  - DOMAIN-SUFFIX,bilivideo.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyincdn.com,DIRECT
+  - DOMAIN-SUFFIX,bytedance.com,DIRECT
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
+  - DOMAIN-SUFFIX,toutiao.com,DIRECT
+  - DOMAIN-SUFFIX,ixigua.com,DIRECT
+  - DOMAIN-SUFFIX,snssdk.com,DIRECT
+  - DOMAIN-SUFFIX,kuaishou.com,DIRECT
+  - DOMAIN-SUFFIX,gifshow.com,DIRECT
+  - DOMAIN-SUFFIX,jd.com,DIRECT
+  - DOMAIN-SUFFIX,360buyimg.com,DIRECT
+  - DOMAIN-SUFFIX,meituan.com,DIRECT
+  - DOMAIN-SUFFIX,meituan.net,DIRECT
+  - DOMAIN-SUFFIX,dianping.com,DIRECT
+  - DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+  - DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+  - DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+  - DOMAIN-SUFFIX,xhscdn.com,DIRECT
+  - DOMAIN-SUFFIX,zhihu.com,DIRECT
+  - DOMAIN-SUFFIX,zhimg.com,DIRECT
+  - DOMAIN-SUFFIX,douban.com,DIRECT
+  - DOMAIN-SUFFIX,weibo.com,DIRECT
+  - DOMAIN-SUFFIX,weibocdn.com,DIRECT
+  - DOMAIN-SUFFIX,sina.com,DIRECT
+  - DOMAIN-SUFFIX,sohu.com,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,126.com,DIRECT
+  - DOMAIN-SUFFIX,126.net,DIRECT
+  - DOMAIN-SUFFIX,iqiyi.com,DIRECT
+  - DOMAIN-SUFFIX,youku.com,DIRECT
+  - DOMAIN-SUFFIX,mgtv.com,DIRECT
+  - DOMAIN-SUFFIX,ctrip.com,DIRECT
+  - DOMAIN-SUFFIX,qunar.com,DIRECT
+  - DOMAIN-SUFFIX,amap.com,DIRECT
+  - DOMAIN-SUFFIX,autonavi.com,DIRECT
+  - DOMAIN-SUFFIX,didiglobal.com,DIRECT
+  - DOMAIN-SUFFIX,so.com,DIRECT
+  - DOMAIN-SUFFIX,csdn.net,DIRECT
+  - DOMAIN-SUFFIX,cnblogs.com,DIRECT
+  - DOMAIN-SUFFIX,gitee.com,DIRECT
+  - DOMAIN-SUFFIX,mi.com,DIRECT
+  - DOMAIN-SUFFIX,xiaomi.com,DIRECT
+  - DOMAIN-SUFFIX,miui.com,DIRECT
+  - DOMAIN-SUFFIX,huawei.com,DIRECT
+  - DOMAIN-SUFFIX,ccb.com,DIRECT
+  - DOMAIN-SUFFIX,abchina.com,DIRECT
+  - DOMAIN-SUFFIX,cmbchina.com,DIRECT
+  - DOMAIN-SUFFIX,psbc.com,DIRECT
+  - DOMAIN-SUFFIX,58.com,DIRECT
+  - DOMAIN-SUFFIX,xunlei.com,DIRECT
+
+  # 3) 走代理的流量屏蔽 QUIC（节点不支持 UDP，避免卡住重试）
   - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
+  # 4) 其余全部走代理
   - MATCH,PROXY
